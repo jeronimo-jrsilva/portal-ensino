@@ -79,7 +79,7 @@ function getTurmaBySlug(slug) {
 
 function getCadernosLiberadosDaTurma(turmaId) {
   return queryAll(`
-    SELECT c.id, c.codigo, c.slug, c.encontro, c.titulo, c.subtitulo, c.arquivo_xlsx, c.arquivo_extras_xlsx, c.dica_ouro
+    SELECT c.id, c.codigo, c.slug, c.encontro, c.titulo, c.subtitulo, c.arquivo_xlsx, c.arquivo_extras_xlsx, c.arquivo_gabarito_xlsx, c.dica_ouro
     FROM cadernos c
     INNER JOIN turma_cadernos tc ON tc.caderno_id = c.id
     WHERE tc.turma_id = ? AND tc.liberado = 1
@@ -417,6 +417,16 @@ function renderTurmaView() {
           <p>Bateria complementar de alta densidade (250 linhas em 5 estudos de caso corporativos para aprofundamento e prática de fim de semana).</p>
         </div>
         <a class="btn-dl btn-dl-extra" href="${cad.arquivo_extras_xlsx}" download>📥 Baixar Exercícios Extras ${cad.codigo} (.xlsx)</a>
+      </div>
+      ` : ''}
+
+      ${cad.arquivo_gabarito_xlsx ? `
+      <div class="download-banner download-banner-gabarito">
+        <div>
+          <h4>✅ ${cad.arquivo_extras_xlsx ? 'Gabarito dos Exercícios Extras (.xlsx)' : 'Gabarito da Oficina Prática (.xlsx)'}</h4>
+          <p>Versão resolvida com fórmulas reais, validações e conferência dos resultados para estudo autônomo e correção.</p>
+        </div>
+        <a class="btn-dl btn-dl-gabarito" href="${cad.arquivo_gabarito_xlsx}" download>✅ Baixar Gabarito ${cad.codigo} (.xlsx)</a>
       </div>
       ` : ''}
 

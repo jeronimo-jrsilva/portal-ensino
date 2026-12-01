@@ -531,6 +531,31 @@ body.dark-theme .btn-entrar:hover {
   transform: translateY(-1px);
 }
 
+.download-banner-gabarito {
+  background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%);
+  border: 1px solid #67e8f9;
+  margin-top: -16px;
+  margin-bottom: 32px;
+}
+
+.download-banner-gabarito h4 {
+  color: #155e75;
+}
+
+.download-banner-gabarito p {
+  color: #0e7490;
+}
+
+.btn-dl-gabarito {
+  background: #0e7490;
+  box-shadow: 0 4px 12px rgba(14, 116, 144, 0.25);
+}
+
+.btn-dl-gabarito:hover {
+  background: #155e75;
+  transform: translateY(-1px);
+}
+
 .section-h3 {
   font-size: 1.22rem;
   color: var(--text-dark);
@@ -1072,6 +1097,19 @@ body.dark-theme .download-banner-extra h4 {
 
 body.dark-theme .download-banner-extra p {
   color: #ddd6fe;
+}
+
+body.dark-theme .download-banner-gabarito {
+  background: linear-gradient(135deg, rgba(14, 116, 144, 0.38) 0%, rgba(15, 23, 42, 0.72) 100%);
+  border-color: #0891b2;
+}
+
+body.dark-theme .download-banner-gabarito h4 {
+  color: #67e8f9;
+}
+
+body.dark-theme .download-banner-gabarito p {
+  color: #cffafe;
 }
 
 body.dark-theme .download-banner h4 {
