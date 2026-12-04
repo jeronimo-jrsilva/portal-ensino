@@ -79,7 +79,7 @@ function getTurmaBySlug(slug) {
 
 function getCadernosLiberadosDaTurma(turmaId) {
   return queryAll(`
-    SELECT c.id, c.codigo, c.slug, c.encontro, c.titulo, c.subtitulo, c.arquivo_xlsx, c.arquivo_extras_xlsx, c.arquivo_gabarito_xlsx, c.dica_ouro
+    SELECT c.id, c.codigo, c.slug, c.encontro, c.titulo, c.subtitulo, c.arquivo_xlsx, c.arquivo_base_xlsx, c.arquivo_extras_xlsx, c.arquivo_gabarito_xlsx, c.dica_ouro
     FROM cadernos c
     INNER JOIN turma_cadernos tc ON tc.caderno_id = c.id
     WHERE tc.turma_id = ? AND tc.liberado = 1
@@ -404,10 +404,15 @@ function renderTurmaView() {
 
       <div class="download-banner">
         <div>
-          <h4>📂 Planilha Oficial da Aula (.xlsx)</h4>
-          <p>Arquivo estruturado em 5 abas independentes (Nível 1 Guiado → Nível 2 Fixação → Nível 3 Desafio).</p>
+          <h4>📂 ${cad.arquivo_base_xlsx ? 'Planilha Oficial da Aula & Base de Dados Externa (.xlsx)' : 'Planilha Oficial da Aula (.xlsx)'}</h4>
+          <p>${cad.arquivo_base_xlsx
+            ? 'Baixe os dois arquivos para a mesma pasta e abra ambos no Excel para manter o vínculo externo ativo.'
+            : 'Arquivo estruturado em 5 abas independentes (Nível 1 Guiado → Nível 2 Fixação → Nível 3 Desafio).'}</p>
         </div>
-        <a class="btn-dl" href="${cad.arquivo_xlsx}" download>📥 Baixar Planilha ${cad.codigo} (.xlsx)</a>
+        <div class="download-actions">
+          <a class="btn-dl" href="${cad.arquivo_xlsx}" download>📥 Baixar Planilha ${cad.codigo} (.xlsx)</a>
+          ${cad.arquivo_base_xlsx ? `<a class="btn-dl btn-dl-base" href="${cad.arquivo_base_xlsx}" download>🗄️ Baixar Base de Dados ${cad.codigo} (.xlsx)</a>` : ''}
+        </div>
       </div>
 
       ${cad.arquivo_extras_xlsx ? `

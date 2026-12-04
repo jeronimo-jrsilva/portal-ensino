@@ -506,6 +506,23 @@ body.dark-theme .btn-entrar:hover {
   transform: translateY(-1px);
 }
 
+.download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-dl-base {
+  background: #1d4ed8;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.24);
+}
+
+.btn-dl-base:hover {
+  background: #1e40af;
+  transform: translateY(-1px);
+}
+
 .download-banner-extra {
   background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
   border: 1px solid #c4b5fd;
