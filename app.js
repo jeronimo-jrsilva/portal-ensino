@@ -396,6 +396,7 @@ function renderTurmaView() {
     const prevLabel = idx === 0 ? "← Boas-vindas" : `← Caderno ${liberados[idx - 1].codigo}`;
     const nextId = idx < liberados.length - 1 ? liberados[idx + 1].slug : "atalhos";
     const nextLabel = idx < liberados.length - 1 ? `Próximo: Caderno ${liberados[idx + 1].codigo} →` : "Glossário & Atalhos →";
+    const isBaseCsv = cad.arquivo_base_xlsx && cad.arquivo_base_xlsx.toLowerCase().endsWith(".csv");
 
     contentHtml = `
       <div class="chapter-tag">${cad.encontro}</div>
@@ -404,14 +405,18 @@ function renderTurmaView() {
 
       <div class="download-banner">
         <div>
-          <h4>📂 ${cad.arquivo_base_xlsx ? 'Planilha Oficial da Aula & Base de Dados Externa (.xlsx)' : 'Planilha Oficial da Aula (.xlsx)'}</h4>
+          <h4>📂 ${cad.arquivo_base_xlsx
+            ? (isBaseCsv ? 'Planilha Oficial da Aula & Base para Importação (.csv)' : 'Planilha Oficial da Aula & Base de Dados Externa (.xlsx)')
+            : 'Planilha Oficial da Aula (.xlsx)'}</h4>
           <p>${cad.arquivo_base_xlsx
-            ? 'Baixe os dois arquivos para a mesma pasta e abra ambos no Excel para manter o vínculo externo ativo.'
+            ? (isBaseCsv
+              ? 'Baixe os dois arquivos para a mesma pasta (Downloads) para importar o CSV na Aba 13.1 pelo menu Dados → De Texto/CSV.'
+              : 'Baixe os dois arquivos para a mesma pasta e abra ambos no Excel para manter o vínculo externo ativo.')
             : 'Arquivo estruturado em 5 abas independentes (Nível 1 Guiado → Nível 2 Fixação → Nível 3 Desafio).'}</p>
         </div>
         <div class="download-actions">
           <a class="btn-dl" href="${cad.arquivo_xlsx}" download>📥 Baixar Planilha ${cad.codigo} (.xlsx)</a>
-          ${cad.arquivo_base_xlsx ? `<a class="btn-dl btn-dl-base" href="${cad.arquivo_base_xlsx}" download>🗄️ Baixar Base de Dados ${cad.codigo} (.xlsx)</a>` : ''}
+          ${cad.arquivo_base_xlsx ? `<a class="btn-dl btn-dl-base" href="${cad.arquivo_base_xlsx}" download>${isBaseCsv ? `📄 Baixar Base CSV ${cad.codigo} (.csv)` : `🗄️ Baixar Base de Dados ${cad.codigo} (.xlsx)`}</a>` : ''}
         </div>
       </div>
 
