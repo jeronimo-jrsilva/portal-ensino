@@ -397,28 +397,49 @@ function renderTurmaView() {
     const nextId = idx < liberados.length - 1 ? liberados[idx + 1].slug : "atalhos";
     const nextLabel = idx < liberados.length - 1 ? `Próximo: Caderno ${liberados[idx + 1].codigo} →` : "Glossário & Atalhos →";
     const isBaseCsv = cad.arquivo_base_xlsx && cad.arquivo_base_xlsx.toLowerCase().endsWith(".csv");
+    const isProjetoFinal = cad.codigo === "15";
+    const basesGridHtml = isProjetoFinal ? `
+      <div class="download-banner download-banner-bases">
+        <div>
+          <h4>🎯 Bases Individuais do Projeto Final (Base 01 a Base 10)</h4>
+          <p>Clique apenas no botão da <strong>sua Base</strong> (conforme o número informado pelo professor no grupo da turma) para baixar diretamente seu arquivo <code>.xlsx</code>.</p>
+          <div class="bases-grid">
+            ${Array.from({ length: 10 }, (_, i) => {
+              const num = String(i + 1).padStart(2, "0");
+              return `<a class="btn-dl btn-dl-base-item" href="downloads/excel/projeto_final/15_Projeto_Final_Base_${num}.xlsx" download>📥 Base ${num}</a>`;
+            }).join("")}
+          </div>
+        </div>
+      </div>
+    ` : "";
 
     contentHtml = `
       <div class="chapter-tag">${cad.encontro}</div>
-      <h2 class="chapter-title">📘 Caderno ${cad.codigo}: ${cad.titulo}</h2>
+      <h2 class="chapter-title">${isProjetoFinal ? '🏆' : '📘'} Caderno ${cad.codigo}: ${cad.titulo}</h2>
       <p class="chapter-lead">${cad.subtitulo}</p>
 
       <div class="download-banner">
         <div>
-          <h4>📂 ${cad.arquivo_base_xlsx
-            ? (isBaseCsv ? 'Planilha Oficial da Aula & Base para Importação (.csv)' : 'Planilha Oficial da Aula & Base de Dados Externa (.xlsx)')
-            : 'Planilha Oficial da Aula (.xlsx)'}</h4>
-          <p>${cad.arquivo_base_xlsx
-            ? (isBaseCsv
-              ? 'Baixe os dois arquivos para a mesma pasta (Downloads) para importar o CSV na Aba 13.1 pelo menu Dados → De Texto/CSV.'
-              : 'Baixe os dois arquivos para a mesma pasta e abra ambos no Excel para manter o vínculo externo ativo.')
-            : 'Arquivo estruturado em 5 abas independentes (Nível 1 Guiado → Nível 2 Fixação → Nível 3 Desafio).'}</p>
+          <h4>📂 ${isProjetoFinal
+            ? 'Planilha Modelo de Demonstração em Sala (.xlsx)'
+            : (cad.arquivo_base_xlsx
+              ? (isBaseCsv ? 'Planilha Oficial da Aula & Base para Importação (.csv)' : 'Planilha Oficial da Aula & Base de Dados Externa (.xlsx)')
+              : 'Planilha Oficial da Aula (.xlsx)')}</h4>
+          <p>${isProjetoFinal
+            ? 'Versão de referência usada pelo professor na projeção. Para realizar sua entrega, baixe a sua Base Individual (01 a 10) no bloco logo abaixo.'
+            : (cad.arquivo_base_xlsx
+              ? (isBaseCsv
+                ? 'Baixe os dois arquivos para a mesma pasta (Downloads) para importar o CSV na Aba 13.1 pelo menu Dados → De Texto/CSV.'
+                : 'Baixe os dois arquivos para a mesma pasta e abra ambos no Excel para manter o vínculo externo ativo.')
+              : 'Arquivo estruturado em abas independentes com guia passo a passo e exercícios práticos.')}</p>
         </div>
         <div class="download-actions">
-          <a class="btn-dl" href="${cad.arquivo_xlsx}" download>📥 Baixar Planilha ${cad.codigo} (.xlsx)</a>
+          <a class="btn-dl" href="${cad.arquivo_xlsx}" download>📥 ${isProjetoFinal ? 'Baixar Modelo (.xlsx)' : `Baixar Planilha ${cad.codigo} (.xlsx)`}</a>
           ${cad.arquivo_base_xlsx ? `<a class="btn-dl btn-dl-base" href="${cad.arquivo_base_xlsx}" download>${isBaseCsv ? `📄 Baixar Base CSV ${cad.codigo} (.csv)` : `🗄️ Baixar Base de Dados ${cad.codigo} (.xlsx)`}</a>` : ''}
         </div>
       </div>
+
+      ${basesGridHtml}
 
       ${cad.arquivo_extras_xlsx ? `
       <div class="download-banner download-banner-extra">
